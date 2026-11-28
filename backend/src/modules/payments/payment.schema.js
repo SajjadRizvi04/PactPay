@@ -33,3 +33,7 @@ export const webhookSchema = z.object({
         })
     })
 })
+
+export const reconcileSchema = z.object({
+    contractId: z.string().uuid()
+})
