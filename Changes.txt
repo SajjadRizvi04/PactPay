@@ -16,3 +16,6 @@ Added a validation check of the stuff submitted by the user and an AI response w
 
 28/11/2026
 Added a route for reconciliation of refund with locks and Gemini ruling also for disputes
+
+4/12/2026
+Re-wrote dispute service for admin handling disputes
