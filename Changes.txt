@@ -19,3 +19,6 @@ Added a route for reconciliation of refund with locks and Gemini ruling also for
 
 4/12/2026
 Re-wrote dispute service for admin handling disputes
+
+12/12/2026
+changed dispute routes, schema and controller to wire it with the new changes

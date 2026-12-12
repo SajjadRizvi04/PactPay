@@ -1,36 +1,21 @@
-import { createDispute, getDispute, getUserDisputes, resolveDispute } from './dispute.service.js'
+import {
+    createDispute, addEvidence, getDispute, getUserDisputes,
+    getAdminQueue, appealProposal, resolveDispute
+} from './dispute.service.js'
 
-export const create = async (req,res)=> {
+// One place for the try/catch every handler used to repeat
+const wrap = (fn, okStatus = 200) => async (req, res) => {
     try {
-        const dispute= await createDispute(req.user.id, req.body)
-        res.status(201).json(dispute)
-    } catch (error){
-        res.status(400).json({error: error.message})
-    }
-}
-export const getAll = async (req, res) => {
-  try {
-    const disputes = await getUserDisputes(req.user.id)
-    res.status(200).json(disputes)
-  } catch (error) {
-    res.status(400).json({ error: error.message })
-  }
-}
-
-export const get = async (req,res) => {
-    try {
-        const dispute = await getDispute(req.params.id, req.user.id)
-        res.status(200).json(dispute)
+        res.status(okStatus).json(await fn(req))
     } catch (error) {
-        res.status(400).json({error: error.message})
+        res.status(400).json({ error: error.message })
     }
 }
 
-export const resolve = async (req, res) => {
-  try {
-    const dispute = await resolveDispute(req.params.id, req.user.id, req.body)
-    res.status(200).json(dispute)
-  } catch (error) {
-    res.status(400).json({ error: error.message })
-  }
-}
+export const create = wrap((req) => createDispute(req.user.id, req.body), 201)
+export const getAll = wrap((req) => getUserDisputes(req.user.id))
+export const getOne = wrap((req) => getDispute(req.params.id, req.user.id))
+export const addEvidenceHandler = wrap((req) => addEvidence(req.user.id, req.params.id, req.body), 201)
+export const appeal = wrap((req) => appealProposal(req.user.id, req.params.id, req.body))
+export const adminQueue = wrap(() => getAdminQueue())
+export const resolve = wrap((req) => resolveDispute(req.params.id, req.user.id, req.body))
